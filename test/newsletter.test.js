@@ -428,3 +428,13 @@ test('Circle news: the 3 topics after the stories, before the awards; switched o
   assert.ok(!off.includes('ცნობილია 3 ყველაზე'));
   assert.match(renderNewsletter({ ...baseData, circleNewsHidden: true, placeholders: true }), /Circle news - hidden/);
 });
+
+test('the month under the masthead is the month the issue covers', () => {
+  const { issueMonth } = require('../src/newsletter-text');
+  assert.strictEqual(issueMonth('2026-11-26'), 'ნოემბერი 2026', 'end of the month: that month');
+  assert.strictEqual(issueMonth('2026-12-03'), 'ნოემბერი 2026', 'first days of December: the November issue');
+  assert.strictEqual(issueMonth('2027-01-07'), 'დეკემბერი 2026', 'early January: the December issue');
+  assert.strictEqual(issueMonth('2026-12-08'), 'დეკემბერი 2026');
+  const html = renderNewsletter({ ...baseData, issueDate: '2026-12-03' });
+  assert.match(html, /ყოველთვიური &bull; ნოემბერი 2026/);
+});

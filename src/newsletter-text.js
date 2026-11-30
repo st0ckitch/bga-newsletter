@@ -46,9 +46,19 @@ function issueDate(dateStr) {
   return `${d} ${MONTHS[m - 1]}, ${y}`;
 }
 
-// "ნოემბერი 2026" - the month the issue covers, under the masthead.
+// "ნოემბერი 2026" - the month the issue covers, under the masthead. BGA's
+// newsletter goes out at the end of each month, so an issue put together in
+// the first week of a month (up to the 7th) is the previous month's: the one
+// assembled on 3 December is November's.
 function issueMonth(dateStr) {
-  const [y, m] = parse(dateStr);
+  let [y, m, d] = parse(dateStr);
+  if (d <= 7) {
+    m -= 1;
+    if (m === 0) {
+      m = 12;
+      y -= 1;
+    }
+  }
   return `${MONTHS[m - 1]} ${y}`;
 }
 
