@@ -317,12 +317,12 @@ function renderEventRow(ev, editable) {
   const metaHtml = [];
   if (ev.end_date && ev.end_date !== ev.event_date) {
     const end = dayParts(ev.end_date);
+    // Same month: "3-4" in the date tile as well. The end date is always
+    // spelled out under the title ("4 სექტემბრის ჩათვლით"), where it is read.
     if (ev.end_date.slice(0, 7) === ev.event_date.slice(0, 7)) {
       range = `<span style="font-size:10px; color:#dfe4ee;">-${end.num}</span>`;
-    } else {
-      // Range crosses a month boundary - "31-2" would mislead, spell it out.
-      metaHtml.push(escapeHtml(untilDate(ev.end_date)));
     }
+    metaHtml.push(escapeHtml(untilDate(ev.end_date)));
   }
   if (ev.location) metaHtml.push(`<span${ed('location')}>${linkify(bindBareLinks(escapeHtml(ev.location)))}</span>`);
   if (ev.time_note) metaHtml.push(`<span${ed('time_note')}>${linkify(bindBareLinks(escapeHtml(ev.time_note)))}</span>`);

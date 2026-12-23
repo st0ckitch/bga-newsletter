@@ -169,9 +169,10 @@ test('placeholder mode fills a slot once an article is assigned to it', () => {
   assert.ok(!/SECTION C/.test(html), 'principal present');
 });
 
-test('multi-day events show a range; month-boundary ranges spell out the end month', () => {
+test('multi-day events show a range and always spell out the end date', () => {
   const html = renderNewsletter(baseData);
   assert.match(html, /-4/);
+  assert.match(html, /4 სექტემბრის ჩათვლით/, 'the end date is spelled out under the title too');
   const cross = renderNewsletter({
     ...baseData,
     events: [{ title: 'Book Fair', event_date: '2026-08-31', end_date: '2026-09-02', time_note: null, location: null }],

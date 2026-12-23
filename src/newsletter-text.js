@@ -62,7 +62,7 @@ function issueMonth(dateStr) {
   return `${MONTHS[m - 1]} ${y}`;
 }
 
-// An event running into the next month: "2 დეკემბრის ჩათვლით".
+// A multi-day event's end date, under its title: "2 დეკემბრის ჩათვლით".
 function untilDate(dateStr) {
   const [, m, d] = parse(dateStr);
   return `${d} ${MONTHS_GENITIVE[m - 1]} ჩათვლით`;
