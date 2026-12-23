@@ -903,6 +903,7 @@ const NEWS_TEXT = '#1d2b3a';
 const NEWS_TINT = tint(BRAND, 0.9);
 const NEWS_SOFT = tint(BRAND, 0.8);
 const NEWS_RULE = tint(BRAND, 0.3);
+const NEWS_DONE = '#2e9e5b'; // the tick on a topic whose training has been held
 
 function renderCircleNewsBlock(partners, base, placeholders, hidden) {
   if (hidden) {
@@ -921,10 +922,14 @@ function renderCircleNewsBlock(partners, base, placeholders, hidden) {
       <tr><td style="padding:0 0 10px 0;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate; background:${NEWS_TINT}; border-radius:12px;">
           <tr>
-            <td width="54" valign="middle" style="padding:14px 0 14px 18px;"><div style="width:36px; height:36px; border-radius:18px; background:${BRAND}; color:#ffffff; font-family:${SANS}; font-size:15px; font-weight:700; line-height:36px; text-align:center;">${
-              i + 1
+            <td width="54" valign="middle" style="padding:14px 0 14px 18px;"><div${t.done ? ` title="${escapeHtml(N.doneAlt)}"` : ''} style="width:36px; height:36px; border-radius:18px; background:${t.done ? NEWS_DONE : BRAND}; color:#ffffff; font-family:${SANS}; font-size:${t.done ? 19 : 15}px; font-weight:700; line-height:36px; text-align:center;">${
+              t.done ? '&#10003;' : i + 1
             }</div></td>
-            <td valign="middle" style="padding:14px 18px 14px 0; font-family:${SANS}; font-size:16px; font-weight:600; line-height:1.4; color:${BRAND_DEEP};">${escapeHtml(t)}</td>
+            <td valign="middle" style="padding:14px 18px 14px 0; font-family:${SANS}; font-size:16px; font-weight:600; line-height:1.4; color:${BRAND_DEEP};">${escapeHtml(t.title)}${
+              t.note
+                ? `<div style="margin:4px 0 0 0; font-family:${SANS}; font-size:13.5px; font-weight:400; line-height:1.45; color:${NEWS_TEXT};">${escapeHtml(t.note)}</div>`
+                : ''
+            }</td>
           </tr>
         </table>
       </td></tr>`

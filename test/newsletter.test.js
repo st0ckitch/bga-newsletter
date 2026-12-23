@@ -420,6 +420,13 @@ test('Circle news: the 3 topics after the stories, before the awards; switched o
   for (const topic of ['AI და მომავლის უნარები', 'სტრესის მართვა და ფსიქოლოგიური კეთილდღეობა', 'ტექნოლოგიები და ციფრული კეთილდღეობა']) {
     assert.ok(html.includes(topic), topic);
   }
+  // The AI masterclass has been held: a tick instead of its number; the other two say when their date comes.
+  const block = html.slice(news, html.indexOf('ჯერ არ დარეგისტრირებულხართ?'));
+  assert.equal((block.match(/&#10003;/g) || []).length, 1);
+  assert.ok(block.indexOf('&#10003;') < block.indexOf('AI და მომავლის უნარები'));
+  assert.equal(block.split('ტრენინგის თარიღი დაანონსდება 2027 წლის იანვრიდან').length - 1, 2);
+  assert.ok(block.indexOf('ტრენინგის თარიღი') > block.indexOf('სტრესის მართვა'));
+  assert.ok(!html.includes('უახლოეს დღეებში გაცნობებთ'));
   assert.match(html, /<b style="font-weight:700;?">ზრდისა და განვითარების<\/b>/);
   assert.match(html, /src="https:\/\/news\.example\/img\/bga-logo-ka-white\.png" alt="ბრიტანულ-ქართული აკადემია"/);
   assert.match(html, /<a href="https:\/\/circle\.bga\.ge\/\?join=1"[^>]*>დარეგისტრირდით &rarr;<\/a>/);
