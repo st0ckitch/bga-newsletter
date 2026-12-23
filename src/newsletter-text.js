@@ -16,6 +16,7 @@ const MONTHS_GENITIVE = [
   'ივლისის', 'აგვისტოს', 'სექტემბრის', 'ოქტომბრის', 'ნოემბრის', 'დეკემბრის',
 ];
 // Monday first, as on the event date tiles.
+const MONTHS_SHORT = ['იან', 'თებ', 'მარ', 'აპრ', 'მაი', 'ივნ', 'ივლ', 'აგვ', 'სექ', 'ოქტ', 'ნოე', 'დეკ'];
 const WEEKDAYS_SHORT = ['ორშ', 'სამ', 'ოთხ', 'ხუთ', 'პარ', 'შაბ', 'კვი'];
 
 const GEORGIAN_RE = /[\u10A0-\u10FF\u1C90-\u1CBF\u2D00-\u2D2F]/;
@@ -66,6 +67,12 @@ function issueMonth(dateStr) {
 function untilDate(dateStr) {
   const [, m, d] = parse(dateStr);
   return `${d} ${MONTHS_GENITIVE[m - 1]} ჩათვლით`;
+}
+
+// The end of a multi-day event, in its date tile: "10 იან".
+function shortDate(dateStr) {
+  const [, m, d] = parse(dateStr);
+  return `${d} ${MONTHS_SHORT[m - 1]}`;
 }
 
 const TEXT = {
@@ -147,4 +154,4 @@ const CIRCLE_NEWS = {
   ctaButton: 'დარეგისტრირდით',
 };
 
-module.exports = { TEXT, CIRCLE_NEWS, GEORGIAN_RE, caps, MONTHS, monthName, weekdayShort, issueDate, issueMonth, untilDate };
+module.exports = { TEXT, CIRCLE_NEWS, GEORGIAN_RE, caps, MONTHS, monthName, weekdayShort, issueDate, issueMonth, untilDate, shortDate };

@@ -7,7 +7,7 @@
 //   D/F/H and E/G/I - admin-assigned article slots in the left and right
 //   columns, each article under a colored header bar with its photos
 //   Footer - staff directory grid + branding.
-const { TEXT, CIRCLE_NEWS, GEORGIAN_RE, caps, monthName, weekdayShort, issueDate: issueDateText, issueMonth, untilDate } = require('./newsletter-text');
+const { TEXT, CIRCLE_NEWS, GEORGIAN_RE, caps, monthName, weekdayShort, issueDate: issueDateText, issueMonth, untilDate, shortDate } = require('./newsletter-text');
 const { LEFT_SLOTS, RIGHT_SLOTS, CONTENT_SLOTS, WIDE_SLOTS, DEFAULT_SLOT, MAX_ARTICLE_WORDS } = require('./slots');
 const { palette, identity } = require('./brand');
 const { SECTIONS } = require('./sections');
@@ -316,12 +316,11 @@ function renderEventRow(ev, editable) {
   let range = '';
   const metaHtml = [];
   if (ev.end_date && ev.end_date !== ev.event_date) {
-    const end = dayParts(ev.end_date);
-    // Same month: "3-4" in the date tile as well. The end date is always
-    // spelled out under the title ("4 სექტემბრის ჩათვლით"), where it is read.
-    if (ev.end_date.slice(0, 7) === ev.event_date.slice(0, 7)) {
-      range = `<span style="font-size:10px; color:#dfe4ee;">-${end.num}</span>`;
-    }
+    // The end date shows twice: in the date tile, under the start day
+    // ("– 10 იან"), and spelled out under the title ("10 იანვრის ჩათვლით").
+    range = `<p style="margin:3px 0 0 0; font-family:${SANS}; font-size:10px; font-weight:600; line-height:1.2; white-space:nowrap; color:#ffffff;">&ndash; ${escapeHtml(
+      shortDate(ev.end_date)
+    )}</p>`;
     metaHtml.push(escapeHtml(untilDate(ev.end_date)));
   }
   if (ev.location) metaHtml.push(`<span${ed('location')}>${linkify(bindBareLinks(escapeHtml(ev.location)))}</span>`);
@@ -331,7 +330,7 @@ function renderEventRow(ev, editable) {
     <tr>
       <td width="54" align="center" valign="middle" style="background:${BRAND}; border-radius:10px 0 0 10px; padding:10px 4px;">
         <p style="margin:0; font-family:${SANS}; font-size:9px; font-weight:600; ${track(day.weekday, 2)} color:${ACCENT};">${day.weekday}</p>
-        <p style="margin:1px 0 0 0; font-family:${SERIF}; font-size:20px; font-weight:800; line-height:1; color:#ffffff;">${day.num}${range}</p>
+        <p style="margin:1px 0 0 0; font-family:${SERIF}; font-size:20px; font-weight:800; line-height:1; color:#ffffff;">${day.num}</p>${range}
       </td>
       <td valign="middle" style="padding:8px 12px;">
         <p style="margin:0; font-family:${SANS}; font-size:13px; font-weight:600; color:${BRAND}; line-height:1.35;"><span${ed(
